@@ -16,6 +16,12 @@ class StoreService extends cds.ApplicationService {
       return 4;
     });
 
+    this.on("mutate", async (req) => {
+      if (!req.req.body.param) throw new Error("No param provided");
+
+      return "Success";
+    });
+
     return super.init();
   }
 

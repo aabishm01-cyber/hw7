@@ -9,5 +9,5 @@ service StoreService @(path: '/root') {
         };
 
     entity ProductComments as projection on db.ProductComments;
-    function getCurrentUser() returns String
+    action mutate(param : String) returns String
 }
