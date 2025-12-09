@@ -6,7 +6,9 @@ cds.on("bootstrap", function(app) {
     app.use(function(req, res, next) {
         if (req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH') {
             if (req.body && typeof req.body === 'object') {
-              console.log(req.body); //Needs to be implemented
+              if (Object.hasOwn(req.body, "Established") && !req.body.Established) {
+                req.body.Established = null;
+              }
             }
           }
         const { origin } = req.headers;
