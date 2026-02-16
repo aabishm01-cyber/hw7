@@ -1,0 +1,106 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="lecture7.controller.ThirdPage">
+
+  <Page title="Product Details">
+
+  
+    <content>
+
+     
+      <Breadcrumbs class="sapUiSmallMarginBottom">
+        <links>
+          <Link text="Stores" press=".onNavToStoreList"/>
+          <Link text="Store Details" press=".onNavBackToStoreDetails"/>
+        </links>
+        <currentLocation>
+          <Link text="Product Details" enabled="false"/>
+        </currentLocation>
+      </Breadcrumbs>
+
+      <Title text="Product Details" level="H2" class="sapUiSmallMarginTop"/>
+
+ 
+
+  <HBox wrap="Wrap" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+
+    <VBox class="sapUiSmallMarginEnd">
+       <Text text="Price:" />
+    <ObjectNumber number="{Price_amount}" unit="{Price_currency}" />
+    <Text text="Rating:" class="sapUiTinyMarginTop"/>
+    <RatingIndicator value="{Rating}" maxValue="5" editable="false"/>
+    </VBox>
+
+     <VBox class="sapUiSmallMarginEnd">
+    <Text text="Made In:" />
+    <Text text="{MadeIn}" />
+  </VBox>
+
+ <VBox>
+    <Text text="Production Company:" />
+    <Text text="{ProductionCompanyName}" />
+    <ObjectStatus
+      text="{= ${Status} === 'OUT_OF_STOCK' ? 'Out of Stock' : (${Status} === 'STORAGE' ? 'Storage' : 'OK') }"
+      state="{= ${Status} === 'OUT_OF_STOCK' ? 'Error' : (${Status} === 'STORAGE' ? 'Warning' : 'Success') }"/>
+  </VBox>
+  </HBox>
+
+<VBox class="sapUiSmallMarginTop">
+  <Text text="Specs:" />
+  <Text text="{Specs}" wrapping="true"/>
+
+  <Text text="Supplier Info:" class="sapUiSmallMarginTop"/>
+  <Text text="{SupplierInfo}" wrapping="true"/>
+
+</VBox>
+ 
+      <HBox class="sapUiSmallMarginTop" alignItems="Start">
+        <Avatar icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
+        <VBox width="100%">
+
+        
+          <HBox wrap="Wrap">
+            <Input id="authorInput" placeholder="Author name" width="250px" class="sapUiSmallMarginEnd"/>
+            <RatingIndicator id="commentRating" maxValue="5" editable="true"/>
+          </HBox>
+
+          <HBox class="sapUiSmallMarginTop" alignItems="Start">
+            <TextArea id="messageInput" placeholder="Write a comment..." width="100%" rows="3"/>
+            <Button
+              icon="sap-icon://paper-plane"
+              type="Transparent"
+              press=".onSendComment"
+              class="sapUiTinyMarginBegin"/>
+          </HBox>
+        </VBox>
+      </HBox>
+
+ <List
+  id="commentsList"
+  headerText="Comments"
+  class="sapUiSmallMarginTop"
+  items="{/ProductComments}">
+
+  <items>
+    <CustomListItem>
+      <HBox alignItems="Start" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+        <Avatar icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
+        <VBox width="100%">
+          <HBox justifyContent="SpaceBetween">
+            <Text text="{Author}" />
+            <Text text="{Posted}" />
+          </HBox>
+
+          <RatingIndicator value="{Rating}" maxValue="5" editable="false" />
+          <Text text="{Message}" wrapping="true" class="sapUiSmallMarginTop"/>
+        </VBox>
+      </HBox>
+    </CustomListItem>
+  </items>
+
+</List>
+    </content>
+  </Page>
+</mvc:View>

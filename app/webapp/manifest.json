@@ -1,0 +1,65 @@
+{
+    "sap.app": {
+      "id": "lecture7",
+      "type": "application",
+      "applicationVersion": {
+        "version": "1.0.0"
+      },
+      "dataSources": {
+        "mainService": {
+         "uri": "/v2/root/",
+          "type": "OData",
+          "settings": {
+            "odataVersion": "2.0"
+          }
+        }
+      }
+    },
+  
+    "sap.ui5": {
+  "dependencies": {
+    "minUI5Version": "1.96.0",
+    "libs": { "sap.m": {} }
+  },
+      "rootView": {
+        "viewName": "lecture7.view.App",
+        "type": "XML",
+        "async": true,
+        "id": "app"
+      },
+  
+      "models": {
+        "": {
+          "dataSource": "mainService",
+          "type": "sap.ui.model.odata.v2.ODataModel",
+          "preload": true,
+          "settings": {
+            "defaultCountMode": "Inline"
+          }
+        }
+      },
+  
+      "routing": {
+  "config": {
+    "routerClass": "sap.m.routing.Router",
+    "viewType": "XML",
+    "viewPath": "lecture7.view",
+    "controlId": "app",
+    "controlAggregation": "pages",
+    "async": true
+  },
+    "routes": [
+      { "pattern": "", "name": "FirstPage", "target": "FirstPage" },
+      { "pattern": "store/{id}", "name": "SecondPage", "target": "SecondPage" },
+      { "pattern": "store/{storeId}/product/{productId}", "name": "ThirdPage", "target": "ThirdPage" }
+    ],
+    "targets": {
+      "FirstPage": { "viewName": "FirstPage" },
+      "SecondPage": { "viewName": "SecondPage" },
+      "ThirdPage": { "viewName": "ThirdPage" }
+      
+
+    }
+  }
+    }
+  }

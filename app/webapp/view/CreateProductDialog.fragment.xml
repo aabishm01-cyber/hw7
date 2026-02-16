@@ -1,0 +1,42 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="createProductDialog" title="Create new product" class="sapUiContentPadding">
+    <VBox width="100%" class="sapUiSmallMarginTop">
+      <Label text="Name:*" />
+      <Input id="cpName"/>
+
+      <Label text="Price:*" class="sapUiSmallMarginTop"/>
+      <Input id="cpPrice" type="Number"/>
+
+      <Label text="Specs:*" class="sapUiSmallMarginTop"/>
+      <TextArea id="cpSpecs" rows="3"/>
+
+      <Label text="Rating:*" class="sapUiSmallMarginTop"/>
+      <Input id="cpRating" type="Number"/>
+
+      <Label text="Supplier Info:*" class="sapUiSmallMarginTop"/>
+      <TextArea id="cpSupplierInfo" rows="3"/>
+
+      <Label text="Country of Origin:*" class="sapUiSmallMarginTop"/>
+      <Input id="cpMadeIn"/>
+
+      <Label text="Prod. Company:*" class="sapUiSmallMarginTop"/>
+      <Input id="cpCompany"/>
+
+      <Label text="Status:*" class="sapUiSmallMarginTop"/>
+      <Select id="cpStatus">
+        <items>
+          <core:Item key="OK" text="OK "/>
+          <core:Item key="STORAGE" text="Storage"/>
+          <core:Item key="OUT_OF_STOCK" text="Out of Stock"/>
+        </items>
+      </Select>
+    </VBox>
+
+    <beginButton>
+      <Button text="Create" type="Emphasized" press=".onCreateProduct"/>
+    </beginButton>
+    <endButton>
+      <Button text="Cancel" press=".onCancelCreateProduct"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

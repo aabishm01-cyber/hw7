@@ -1,0 +1,151 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="lecture7.controller.SecondPage">
+
+  <Page title="Store Details">
+
+  <headerContent>
+  <Button
+      text="Delete Store"
+      type="Negative"
+      press=".onDeleteStore"/>
+</headerContent>
+
+    <subHeader>
+      <Toolbar>
+        <Link text="← Stores List" press=".onNavToStoreList"/>
+        <ToolbarSpacer/>
+        <Title text="Products" level="H3"/>
+      </Toolbar>
+    </subHeader>
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+         <ObjectAttribute title="Email" text="{Email}" />
+  <ObjectAttribute title="Phone" text="{PhoneNumber}" />
+  <ObjectAttribute title="Address" text="{Address}" />
+  <ObjectAttribute title="Floor Area" text="{FloorArea}"/>
+
+</VBox>
+
+      <IconTabBar
+        id="statusTabBar"
+        class="sapUiSmallMarginTop"
+        expandable="false"
+        select=".onStatusSelect">
+
+        <items>
+          <IconTabFilter key="ALL" text="All" />
+          <IconTabFilter key="OK" text="OK" />
+          <IconTabFilter key="STORAGE" text="Storage" />
+          <IconTabFilter key="OUT_OF_STOCK" text="Out of Stock" />
+        </items>
+
+        <content>
+
+          <Toolbar>
+            <ToolbarSpacer />
+            <SearchField
+              id="productSearch"
+              width="250px"
+              liveChange=".onProductSearch"
+              placeholder="Search products..." />
+          </Toolbar>
+
+          <Table
+            id="productsTable"
+            items="{Products}">
+
+                <columns>
+
+              <Column>
+                <header>
+                  <Button text="Name" icon="{sortModel>/Name}" press=".onSortPress">
+                    <customData>
+                      <core:CustomData key="sortKey" value="Name" writeToDom="false"/>
+                    </customData>
+                  </Button>
+                </header>
+              </Column>
+
+              <Column>
+                <header>
+                  <Button text="Price" icon="{sortModel>/Price_amount}" press=".onSortPress">
+                    <customData>
+                      <core:CustomData key="sortKey" value="Price_amount" writeToDom="false"/>
+                    </customData>
+                  </Button>
+                </header>
+              </Column>
+
+              <Column><header><Text text="Specs"/></header></Column>
+              <Column><header><Text text="Supplier Info"/></header></Column>
+              <Column><header><Text text="Country"/></header></Column>
+              <Column><header><Text text="Company"/></header></Column>
+
+              <Column>
+                <header>
+                  <Button text="Rating" icon="{sortModel>/Rating}" press=".onSortPress">
+                    <customData>
+                      <core:CustomData key="sortKey" value="Rating" writeToDom="false"/>
+                    </customData>
+                  </Button>
+                </header>
+              </Column>
+
+              <Column>
+                <header>
+                  <Button text="Status" icon="{sortModel>/Status}" press=".onSortPress">
+                    <customData>
+                      <core:CustomData key="sortKey" value="Status" writeToDom="false"/>
+                    </customData>
+                  </Button>
+                </header>
+              </Column>
+
+              <Column width="6rem" hAlign="Center">
+  <header><Text text=""/></header>
+</Column>
+
+            </columns>
+
+
+            <items>
+              <ColumnListItem type="Navigation" press=".onProductPress">
+                <cells>
+                  <Text text="{Name}" />
+                    <ObjectNumber number="{Price_amount}" unit="{Price_currency}" />
+                  <Text text="{Specs}" />
+                  <Text text="{SupplierInfo}" />
+                  <Text text="{MadeIn}" />
+                  <Text text="{ProductionCompanyName}" />
+                  <RatingIndicator value="{Rating}" maxValue="5" editable="false" />
+                  <Text text="{Status}" />
+
+                  <HBox justifyContent="Center">
+                <Button icon="sap-icon://edit" type="Transparent" press=".onEditProduct"/>
+                <Button icon="sap-icon://delete" type="Transparent" press=".onDeleteProduct"/>
+                </HBox>
+
+                </cells>
+              </ColumnListItem>
+            </items>
+
+          </Table>
+
+        </content>
+      </IconTabBar>
+
+    </content>
+     <footer>
+  <Toolbar>
+    <ToolbarSpacer/>
+    <Button text="Create Product" type="Emphasized" press=".onOpenCreateProduct"/>
+  </Toolbar>
+</footer>
+
+  </Page>
+
+</mvc:View>

@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="createStoreDialog" title="Create new store" class="sapUiContentPadding">
+    <VBox width="100%">
+      <Label text="Name" required="true"/>
+      <Input id="inpName" />
+
+      <Label text="Email" required="true" class="sapUiSmallMarginTop"/>
+      <Input id="inpEmail" type="Email"/>
+
+      <Label text="Phone" required="true" class="sapUiSmallMarginTop"/>
+      <Input id="inpPhone"/>
+
+      <Label text="Address" required="true" class="sapUiSmallMarginTop"/>
+      <Input id="inpAddress"/>
+
+      <Label text="Established" required="true" class="sapUiSmallMarginTop"/>
+      <DateTimePicker id="inpEstablished"/>
+
+      <Label text="Floor Area" required="true" class="sapUiSmallMarginTop"/>
+      <Input id="inpFloorArea" type="Number"/>
+    </VBox>
+
+    <beginButton>
+      <Button text="Create" type="Emphasized" press=".onCreateStore"/>
+    </beginButton>
+
+    <endButton>
+      <Button text="Cancel" press=".onCancelCreateStore"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

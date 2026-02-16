@@ -1,0 +1,51 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  controllerName="lecture7.controller.FirstPage">
+
+  <Page title="Stores">
+    <content>
+
+<SearchField
+    id="storeSearch"
+    width="100%"
+    placeholder="Search stores..."
+    search=".onStoreSearch" />
+
+      <Table
+        id="storesTable"
+        items="{/Stores}"
+        mode="None">
+
+        <columns>
+          <Column><Text text="Name"/></Column>
+          <Column><Text text="FloorArea"/></Column>
+          <Column><Text text="Address"/></Column>
+        
+        </columns>
+
+
+        <items>
+          <ColumnListItem type="Navigation" press=".onStorePress">
+            <cells>
+              <Text text="{Name}"/>
+              <Text text="{FloorArea}"/>
+              <Text text="{Address}"/>
+            </cells>
+
+          </ColumnListItem>
+        </items>
+
+      </Table>
+
+    </content>
+
+
+    <footer>
+  <Toolbar>
+    <ToolbarSpacer/>
+    <Button text="Create Store" type="Emphasized" press=".onOpenCreateStore"/>
+  </Toolbar>
+</footer>
+  </Page>
+</mvc:View>
